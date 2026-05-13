@@ -1,0 +1,34 @@
+{
+  "name": "web3-fullstack-starter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Web3 full-stack MVP monorepo — Foundry, React, Express, ENVIO",
+  "packageManager": "pnpm@9.0.0",
+  "engines": { "node": ">=20.0.0", "pnpm": ">=9.0.0" },
+  "scripts": {
+    "build": "turbo build",
+    "build:prod": "pnpm --filter '@web3-fullstack-starter/shared' build && pnpm --filter frontend build && pnpm --filter backend build",
+    "dev": "turbo dev",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "format": "prettier --write .",
+    "dev:local": "bash scripts/dev.sh",
+    "check-env": "bash scripts/check-env.sh",
+    "chain": "anvil --chain-id 31337 --block-time 2",
+    "deploy:local": "pnpm --filter contracts deploy:local",
+    "sync-abis": "pnpm --filter contracts sync-abis",
+    "setup": "bash scripts/setup.sh",
+    "start:prod": "NODE_ENV=production pnpm --filter backend start"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "prettier": "^3.0.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "typescript": "^5.4.0"
+  },
+  "pnpm": {
+    "overrides": { "viem": "^2.0.0" }
+  }
+}

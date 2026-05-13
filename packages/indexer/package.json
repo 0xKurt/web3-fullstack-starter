@@ -1,0 +1,12 @@
+{
+  "name": "@web3-fullstack-starter/indexer",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "envio dev",
+    "codegen": "envio codegen",
+    "stop": "envio stop",
+    "test": "echo 'Start indexer: pnpm dev (requires Docker)'"
+  },
+  "dependencies": { "envio": "2.32.12" }
+}

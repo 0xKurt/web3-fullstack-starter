@@ -1,0 +1,34 @@
+# ENVIO HyperIndex configuration
+# Docs: https://docs.envio.dev/docs/HyperIndex/configuration
+name: mocktoken-indexer
+description: Indexes ERC20 Transfer events from MockToken
+
+field_selection:
+  transaction_fields:
+    - hash
+
+networks:
+  - id: 31337
+    start_block: 0
+
+    # HyperSync doesn't cover chain 31337 — RPC required for Anvil local dev
+    rpc_config:
+      url: http://127.0.0.1:8545
+
+    contracts:
+      - name: MockToken
+        address: "${TOKEN_ADDRESS}"
+        handler: ./src/EventHandlers.ts
+        events:
+          # Standard ERC20 Transfer event
+          - event: "Transfer(address indexed from, address indexed to, uint256 value)"
+
+  # ── Sepolia testnet — uncomment and set SEPOLIA_TOKEN_ADDRESS in .env ─────────
+  # - id: 11155111
+  #   start_block: 5000000
+  #   contracts:
+  #     - name: MockToken
+  #       address: "SEPOLIA_TOKEN_ADDRESS_HERE"
+  #       handler: ./src/EventHandlers.ts
+  #       events:
+  #         - event: "Transfer(address indexed from, address indexed to, uint256 value)"

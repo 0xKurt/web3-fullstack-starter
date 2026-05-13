@@ -1,0 +1,15 @@
+{
+  "name": "@web3-fullstack-starter/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test -vvv",
+    "test:coverage": "forge coverage",
+    "deploy:local": "bash ../../scripts/deploy-local.sh",
+    "sync-abis": "node scripts/sync-abis.js",
+    "lint": "forge fmt --check",
+    "format": "forge fmt"
+  }
+}

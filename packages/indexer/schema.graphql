@@ -1,0 +1,14 @@
+type Transfer {
+  id: ID!
+  from: String!       # lowercase sender (0x0000… for mints)
+  to: String!         # lowercase recipient (0x0000… for burns)
+  value: BigInt!      # raw wei
+  blockNumber: BigInt!
+  txHash: String!
+  timestamp: BigInt!
+}
+
+type TokenHolder {
+  id: ID!             # lowercase address
+  balance: BigInt!    # running balance in wei
+}
